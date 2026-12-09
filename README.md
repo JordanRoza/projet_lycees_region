@@ -1,4 +1,4 @@
-# Projet IPS
+# Projet lycees regions
 ```
 ce que fait main.py, en trois lignes
 ```
