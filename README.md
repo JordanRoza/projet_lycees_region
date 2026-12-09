@@ -1,16 +1,24 @@
 # Projet lycees regions
 ```
-ce que fait main.py, en trois lignes
+Compare les indicateurs de résultats et les IPS des lycés des hautes de france au bac 2025.
 ```
 ## Les données	
 ```
-les deux fichiers, ce que représente une ligne, la source (DEPP, data.education.gouv.fr), la licence (Licence Ouverte 2.0), et qu'il faut les copier dans data
+Sur chaque fichier, une ligne représente un établissement
+Source (DEPP, data.education.gouv.fr), la licence (Licence Ouverte 2.0), 
+Copier les 2 fichiers dans le dossier data.
 ```
 ## Installer	
 ```
-les commandes, depuis le dossier ouvert dans VS Code
+Dans C/projet créer le dossier projet_lycees_region
+Créer l'environnement virtuel avec uv venv
+Activer l'environnement virtuel avec: .venv\Scripts\activate
+installer Pandas en utilisant requirements.txt : uv pip install -r requirements.txt
 ```
 ## Lancer	
 ```
-la commande, et la sortie qu'on doit obtenir
+lire le main avec uv run python main.py
+la sortie attendue est des lignes de textes répondant aux questions:
+- comparer les 2 dataset
+- de quels lycées parle-t-on ?
 ```
