@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import pandas as pd
 
 # initialiser les df
@@ -52,8 +53,27 @@ print(
     f"le taux de mentions moyen est de {moy_mentions['privé sous contrat']} % dans les lycées privés sous contrat pour un IPS moyen de {moy_ips['privé sous contrat']} et de {moy_mentions['public']} % dans les lycées publics pour un IPS moyen de {moy_ips['public']}"
 )
 
+# Graphique nuage
+lycées_publics = donnees_hdf[donnees_hdf["secteur"] == "public"]
+lycées_prives = donnees_hdf[donnees_hdf["secteur"] == "privé sous contrat"]
+plt.scatter(
+    lycées_publics["ips_voie_gt"],
+    lycées_publics["taux_men_total"],
+    color="blue",
+    label="Public",
+)
+plt.scatter(
+    lycées_prives["ips_voie_gt"],
+    lycées_prives["taux_men_total"],
+    color="red",
+    label="Prives",
+)
 
-# plt.pyplot.scatter(x, y)
+plt.title("taux de mentions par IPS")
+plt.xlabel("IPS de la voie générale et technologique")
+plt.ylabel("taux de mentions, en %")
+plt.legend()
+plt.show()
 
 # print(resultats_ips.iloc[0])
 # print(resultats["libelle_region"].unique())
