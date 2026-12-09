@@ -56,6 +56,12 @@ print(
 # Graphique nuage
 lycées_publics = donnees_hdf[donnees_hdf["secteur"] == "public"]
 lycées_prives = donnees_hdf[donnees_hdf["secteur"] == "privé sous contrat"]
+print(lycées_publics.iloc[0])
+moy_ips_public = round((lycées_publics["ips_voie_gt"].mean()), 1)
+moy_ips_prives = round((lycées_prives["ips_voie_gt"].mean()), 1)
+print(moy_ips_public)
+print(moy_ips_prives)
+
 plt.scatter(
     lycées_publics["ips_voie_gt"],
     lycées_publics["taux_men_total"],
