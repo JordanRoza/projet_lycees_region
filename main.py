@@ -36,6 +36,25 @@ print(
     f"Les {len(donnees_hdf)} lycées généraux et technologiques des hauts de france, bac 2025 : {donnees_hdf['secteur'].value_counts()['privé sous contrat']} privés sous contrat, {donnees_hdf['secteur'].value_counts()['public']} publics"
 )
 
+# mieux en quoi ?
+#  taux de mentions ou valeur ajoutée (écart entre le résultat observé et le résultat attendu compte tenu des élèves accueillis)
+# L'exemple suit le taux de mentions
+
+# Moyenne mentions par secteur:
+print(donnees_hdf)
+moy_mentions = round((donnees_hdf.groupby("secteur")["taux_men_total"].mean()), 1)
+print(
+    f"le taux de mentions moyen est de {moy_mentions['privé sous contrat']} % dans les lycées privés sous contrat et de {moy_mentions['public']} % dans les lycées publics"
+)
+
+# Moyenne IPS par secteur:
+moy_ips = round((donnees_hdf.groupby("secteur")["ips_voie_gt"].mean()), 1)
+print(moy_ips)
+
+# Moyenne va par secteur:
+moy_va = round((donnees_hdf.groupby("secteur")["va_men_total"].mean()), 1)
+print(moy_va)
+
 
 # print(resultats_ips.iloc[0])
 # print(resultats["libelle_region"].unique())
@@ -44,3 +63,11 @@ print(
 
 # mieux en quoi ?
 # à élèves comparables ?
+
+# 7. Restitution
+# Une seule phrase, avec la population, l'année et l'unité
+# Le taux de mentions et l'IPS dans la même phrase
+# L'écart à IPS comparable et la valeur ajoutée moyenne, pas "font mieux"
+# Les petits effectifs signalés
+
+# Au bac 2025, dans les 69 lycées généraux et technologiques du Rhône, le taux de mentions moyen est de 72.8 % dans les lycées privés sous contrat et de 54.1 % dans les lycées publics ; à IPS comparable (110 à 140), l'écart entre les deux secteurs est de moins de 5 points ; la valeur ajoutée moyenne est négative dans les deux secteurs (-4.2 et -5.5 points).
