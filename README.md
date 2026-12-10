@@ -72,6 +72,10 @@ la sortie attendue est des lignes de textes répondant aux questions:
 
 ---
 
+## Graphiques
+![nuage-ips-mentions](figures/nuage-ips-mentions.png)
+![tranches-ips](figures/tranches-ips.png)
+
 ## Conclusion
 
 À tranche d'IPS comparable, on observe un taux de mentions très légèrement supérieur pour les lycées privés :
