@@ -80,8 +80,8 @@ plt.scatter(
     label="privé sous contrat",
 )
 
-plt.axvline(moy_ips_public)
-plt.axvline(moy_ips_prives)
+plt.axvline(moy_ips_public, color="blue", linestyle=":", label="Moyenne IPS public")
+plt.axvline(moy_ips_prives, color="red", linestyle=":", label="Moyenne IPS privés")
 
 plt.title("taux de mentions par IPS")
 plt.xlabel("IPS de la voie générale et technologique")
