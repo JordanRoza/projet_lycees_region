@@ -114,24 +114,15 @@ plt.xticks(rotation=0)
 plt.savefig("figures/tranches-ips.png")
 plt.show()
 
+ecart_tranche_110_125 = abs(
+    tableau.loc["110 à 125"]["privé sous contrat"] - tableau.loc["110 à 125"]["public"]
+)
+ecart_tranche_125_140 = abs(
+    tableau.loc["125 à 140"]["privé sous contrat"] - tableau.loc["125 à 140"]["public"]
+)
+
 print(
     "\nSur une tranche d'IPS comparable nous observons un taux de mentions très légerement supérieur pour les lycés privés"
 )
-
-# print(resultats_ips.iloc[0])
-# print(resultats["libelle_region"].unique())
-# print(ips["region_academique"].unique())
-
-
-# mieux en quoi ?
-# à élèves comparables ?
-
-# 7. Restitution
-# Une seule phrase, avec la population, l'année et l'unité
-# Le taux de mentions et l'IPS dans la même phrase
-# L'écart à IPS comparable et la valeur ajoutée moyenne, pas "font mieux"
-# Les petits effectifs signalés
-
-# Au bac 2025, dans les 69 lycées généraux et technologiques du Rhône, le taux de mentions moyen est de 72.8 % dans les lycées privés sous contrat et de 54.1 % dans les lycées publics ; à IPS comparable (110 à 140), l'écart entre les deux secteurs est de moins de 5 points ; la valeur ajoutée moyenne est négative dans les deux secteurs (-4.2 et -5.5 points).
-
-# plt.scatter
+print(f"+ {round(ecart_tranche_110_125, 1)} points sur la tranche 110 à 125.")
+print(f"+ {round(ecart_tranche_125_140, 1)} points sur la tranche 125 à 140.")
