@@ -117,11 +117,8 @@ plt.xlabel("Tranche d'IPS")
 plt.ylabel("Taux de mentions moyen, en %")
 plt.title("Taux de mentions moyen par tranche d'IPS")
 plt.xticks(rotation=0)
-plt.savefig("figures/tranches-ips.png")
 
 # Ajoute le nb de lycé sur chaque colonne
-
-
 # pour les privés:
 ips_moyens_prives = tableau_moyennes["privé sous contrat"]
 effectifs_prives = tableau_nb_etab["privé sous contrat"]
@@ -150,14 +147,7 @@ for ips_moyen, effectif in zip(ips_moyens_public, effectifs_public):
     )
     compteur += 1
 
-# plt.annotate(
-#     annotation ou valeur,
-# 	valeur de placement sur l'axe des x,
-# 	valeur de placement sur l'axe des y,
-#     fontsize=12,
-#     color="black,
-#     )
-
+plt.savefig("figures/tranches-ips.png")
 plt.show()
 
 # Analyse:
