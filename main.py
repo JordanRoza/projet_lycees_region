@@ -100,9 +100,9 @@ moyennes = donnees_hdf.groupby(["tranche", "secteur"], observed=False)[
     "taux_men_total"
 ].mean()
 tableau = moyennes.unstack()
-print("\nMoyenne de mentions par tranche et par secteur:\n", tableau.round(1))
+print("\nMoyenne de mentions par tranche d'IPS et par secteur:\n", tableau.round(1))
 print(
-    "\nNombre de lycés par tranche et par secteur:\n",
+    "\nNombre de lycés par tranche d'IPS et par secteur:\n",
     donnees_hdf.groupby(["tranche", "secteur"], observed=False).size().unstack(),
 )
 
