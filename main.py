@@ -72,13 +72,38 @@ plt.scatter(
     lycées_prives["ips_voie_gt"],
     lycées_prives["taux_men_total"],
     color="red",
-    label="Prives",
+    label="privé sous contrat",
 )
+
+plt.axvline(moy_ips_public)
+plt.axvline(moy_ips_prives)
 
 plt.title("taux de mentions par IPS")
 plt.xlabel("IPS de la voie générale et technologique")
 plt.ylabel("taux de mentions, en %")
 plt.legend()
+plt.savefig("figures/nuage-ips-mentions.png")
+plt.show()
+
+# Graphique histogramme avec groupe
+bornes = [0, 110, 125, 140, 200]
+noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+couleurs = {"public": "blue", "privé sous contrat": "red"}
+donnees_hdf["tranche"] = pd.cut(donnees_hdf["ips_voie_gt"], bins=bornes, labels=noms)
+
+moyennes = donnees_hdf.groupby(["tranche", "secteur"], observed=False)[
+    "taux_men_total"
+].mean()
+tableau = moyennes.unstack()
+print(tableau.round(1))
+print(donnees_hdf.groupby(["tranche", "secteur"], observed=False).size().unstack())
+
+tableau.plot(kind="bar", color=couleurs)
+plt.xlabel("Tranche d'IPS")
+plt.ylabel("Taux de mentions moyen, en %")
+plt.title("Taux de mentions moyen par tranche d'IPS")
+plt.xticks(rotation=0)
+plt.savefig("figures/tranches-ips.png")
 plt.show()
 
 # print(resultats_ips.iloc[0])
