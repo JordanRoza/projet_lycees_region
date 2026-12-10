@@ -99,26 +99,75 @@ donnees_hdf["tranche"] = pd.cut(donnees_hdf["ips_voie_gt"], bins=bornes, labels=
 moyennes = donnees_hdf.groupby(["tranche", "secteur"], observed=False)[
     "taux_men_total"
 ].mean()
-tableau = moyennes.unstack()
-print("\nMoyenne de mentions par tranche d'IPS et par secteur:\n", tableau.round(1))
+nb_etab = donnees_hdf.groupby(["tranche", "secteur"], observed=False).size()
+tableau_moyennes = moyennes.unstack()
+tableau_nb_etab = nb_etab.unstack()
 print(
-    "\nNombre de lycés par tranche d'IPS et par secteur:\n",
-    donnees_hdf.groupby(["tranche", "secteur"], observed=False).size().unstack(),
+    "\nMoyenne de mentions par tranche d'IPS et par secteur:\n",
+    tableau_moyennes.round(1),
 )
 
-tableau.plot(kind="bar", color=couleurs)
+print(
+    "\nNombre de lycés par tranche d'IPS et par secteur:\n",
+    tableau_nb_etab,
+)
+
+tableau_moyennes.plot(kind="bar", color=couleurs)
 plt.xlabel("Tranche d'IPS")
 plt.ylabel("Taux de mentions moyen, en %")
 plt.title("Taux de mentions moyen par tranche d'IPS")
 plt.xticks(rotation=0)
 plt.savefig("figures/tranches-ips.png")
+
+# Ajoute le nb de lycé sur chaque colonne
+
+
+# pour les privés:
+ips_moyens_prives = tableau_moyennes["privé sous contrat"]
+effectifs_prives = tableau_nb_etab["privé sous contrat"]
+
+compteur = 0
+for ips_moyen, effectif in zip(ips_moyens_prives, effectifs_prives):
+    plt.annotate(
+        f"n={effectif}",
+        (compteur - 0.25, ips_moyen + 2),
+        fontsize=8,
+        color="black",
+    )
+    compteur += 1
+
+# pour les puclis:
+ips_moyens_public = tableau_moyennes["public"]
+effectifs_public = tableau_nb_etab["public"]
+
+compteur = 0
+for ips_moyen, effectif in zip(ips_moyens_public, effectifs_public):
+    plt.annotate(
+        f"n={effectif}",
+        (compteur + 0.05, ips_moyen + 2),
+        fontsize=8,
+        color="black",
+    )
+    compteur += 1
+
+# plt.annotate(
+#     annotation ou valeur,
+# 	valeur de placement sur l'axe des x,
+# 	valeur de placement sur l'axe des y,
+#     fontsize=12,
+#     color="black,
+#     )
+
 plt.show()
 
+# Analyse:
 ecart_tranche_110_125 = abs(
-    tableau.loc["110 à 125"]["privé sous contrat"] - tableau.loc["110 à 125"]["public"]
+    tableau_moyennes.loc["110 à 125"]["privé sous contrat"]
+    - tableau_moyennes.loc["110 à 125"]["public"]
 )
 ecart_tranche_125_140 = abs(
-    tableau.loc["125 à 140"]["privé sous contrat"] - tableau.loc["125 à 140"]["public"]
+    tableau_moyennes.loc["125 à 140"]["privé sous contrat"]
+    - tableau_moyennes.loc["125 à 140"]["public"]
 )
 
 print(
