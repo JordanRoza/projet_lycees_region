@@ -20,14 +20,9 @@ Activer l'environnement virtuel avec: .venv\Scripts\activate
 installer Pandas en utilisant requirements.txt : uv pip install -r requirements.txt
 ```
 ## Lancer	
-```
-lire le main avec uv run python main.py
-la sortie attendue est des lignes de textes répondant aux questions:
-- comparer les 2 dataset
-- de quels lycées parle-t-on ?
-- comparaison par tranches d'IPS
-- 1 graphique nuage de points sur le taux de mentions par IPS
-- 1 graphique en barre sur le taux de mentions par tranches IPS
+
+```python
+uv run python main.py
 ```
 ## Résultats
 

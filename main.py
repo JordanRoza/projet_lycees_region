@@ -88,7 +88,7 @@ plt.xlabel("IPS de la voie générale et technologique")
 plt.ylabel("taux de mentions, en %")
 plt.legend()
 plt.savefig("figures/nuage-ips-mentions.png")
-plt.show()
+# plt.show()
 
 # Graphique histogramme avec groupe
 bornes = [0, 110, 125, 140, 200]
@@ -148,7 +148,7 @@ for ips_moyen, effectif in zip(ips_moyens_public, effectifs_public):
     compteur += 1
 
 plt.savefig("figures/tranches-ips.png")
-plt.show()
+# plt.show()
 
 # Analyse:
 ecart_tranche_110_125 = abs(
@@ -165,3 +165,38 @@ print(
 )
 print(f"+ {round(ecart_tranche_110_125, 1)} points sur la tranche 110 à 125.")
 print(f"+ {round(ecart_tranche_125_140, 1)} points sur la tranche 125 à 140.")
+
+# Analyse autour de chez moi
+
+# print(resultats.columns)
+# print(resultats.iloc[0, 0:10])
+# print(resultats.iloc[0, 10:20])
+# print(resultats.iloc[0, 20:30])
+# print(resultats.iloc[0, 30:40])
+# print(resultats.iloc[0, 40:50])
+
+new_resultats = resultats[
+    [
+        "annee",
+        "libelle_uai",
+        "secteur",
+        "libelle_commune",
+        "code_departement",
+        "libelle_departement",
+        "taux_reu_total",
+        "taux_men_total",
+        "va_men_total",
+    ]
+]
+oise = new_resultats[new_resultats["code_departement"] == "60"]
+oise = oise.sort_values("taux_men_total", ascending=False)[
+    [
+        "libelle_uai",
+        "libelle_commune",
+        "taux_men_total",
+        "secteur",
+        "va_men_total",
+    ]
+]
+oise = oise.drop_duplicates(subset=["libelle_uai"]).reset_index()
+print(oise.head(20))
